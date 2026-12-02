@@ -5,14 +5,10 @@ public class SlashSpawner : MonoBehaviour
 {
     // Variables
     [SerializeField] private GameObject slashPrefab;
-    [SerializeField] private float spawnDuration;
-    [SerializeField] private float slashSpeed;
     
     // Unity Methods
     void Start()
     {
-        if (spawnDuration < 2f) spawnDuration = 2f;
-        StartCoroutine(SpawnSlash());
     }
 
     void Update()
@@ -24,16 +20,13 @@ public class SlashSpawner : MonoBehaviour
     
     // Enumerators
 
-    IEnumerator SpawnSlash()
-    {
-        while (true)
-        {
-            GameObject slash = Instantiate(slashPrefab, Vector3.zero, Quaternion.identity);
-            slash.GetComponent<Rigidbody2D>().linearVelocity = Vector2.up * slashSpeed;
-            yield return new WaitForSeconds(spawnDuration);
-        }
-    }
-    
     // Public Methods
+
+    public void SpawnSlash(SlashProps props)
+    {
+        Quaternion rotation = Quaternion.FromToRotation(Vector3.right, props.Direction);
+        GameObject slash = Instantiate(slashPrefab, props.Position, rotation);
+        slash.GetComponent<Rigidbody2D>().linearVelocity = Vector2.up * props.Speed;
+    }
     
 }
