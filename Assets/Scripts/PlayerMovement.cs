@@ -18,7 +18,6 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        Debug.Log("status: " + clockwise.IsPressed());
         int move = CalculateMoveFromInput();
         MovePlayer(move);
     }
