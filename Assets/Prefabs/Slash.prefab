@@ -13,7 +13,8 @@ GameObject:
   - component: {fileID: 7820904662432774821}
   - component: {fileID: 3823084994479336661}
   - component: {fileID: 3157808630158598607}
-  m_Layer: 0
+  - component: {fileID: 6062049657511706638}
+  m_Layer: 8
   m_Name: Slash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -179,3 +180,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84dccfeda96ea1944be9987cf0ee6824, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestroyOnOutOfBounds
+--- !u!114 &6062049657511706638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8742952110242866243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 266403275b5e93e48911edfa6b2b4ac3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlashProjectile
