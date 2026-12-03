@@ -4,7 +4,7 @@ public record SlashProps
 {
     public Vector3 Position { get; set; } = Vector2.zero;
     public Vector3 Direction { get; set; } = Vector2.up;
-    public float Speed { get; set; } = 10f;
+    public float Speed { get; set; } = 5f;
     public float ScaleX { get; set; } = 1f;
     public float ScaleY { get; set; } = 1f;
 }

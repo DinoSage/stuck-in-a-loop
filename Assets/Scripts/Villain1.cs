@@ -6,6 +6,8 @@ public class Villain1 : MonoBehaviour
     // Variables
     [SerializeField] private SlashProjectile slashPrefab;
     [SerializeField] private float spawnCooldown;
+
+    private GameObject _player;
     
     // Unity Methods
     void Start()
@@ -13,6 +15,7 @@ public class Villain1 : MonoBehaviour
         if (spawnCooldown <= 0f) spawnCooldown = 2f;
         
         StartCoroutine(ConstantSpawnSlash());
+        _player =  GameObject.FindWithTag("Player");
     }
 
     void Update()
@@ -27,8 +30,11 @@ public class Villain1 : MonoBehaviour
     {
         while (true)
         {
-            SlashProjectile.Spawn(slashPrefab, new SlashProps());
             yield return new WaitForSeconds(spawnCooldown);
+            SlashProps props = new SlashProps();
+            props.Direction = _player.transform.position;
+            props.Position =  Vector3.zero;
+            SlashProjectile.Spawn(slashPrefab, props);
         }
     }
     
