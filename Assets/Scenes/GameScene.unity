@@ -553,7 +553,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Villain1
   slashPrefab: {fileID: 6062049657511706638, guid: 3f8bb13fa9adae64884bfca55ca851ba, type: 3}
-  spawnCooldown: 3
+  spawnCooldown: 5
+  delay: 0.2
 --- !u!1001 &2685658796152419117
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -562,6 +563,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1125635525286976595, guid: b1669c13787a4e345b3f98b3f0dcb619, type: 3}
+      propertyPath: degRotatePerSec
+      value: 180
+      objectReference: {fileID: 0}
     - target: {fileID: 7189106202427013417, guid: b1669c13787a4e345b3f98b3f0dcb619, type: 3}
       propertyPath: m_Name
       value: Player

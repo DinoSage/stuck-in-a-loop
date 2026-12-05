@@ -6,6 +6,7 @@ public class Villain1 : MonoBehaviour
     // Variables
     [SerializeField] private SlashProjectile slashPrefab;
     [SerializeField] private float spawnCooldown;
+    [SerializeField] private float delay;
 
     private GameObject _player;
     
@@ -36,7 +37,10 @@ public class Villain1 : MonoBehaviour
             props.Position =  Vector3.zero;
             SlashProjectile.Spawn(slashPrefab, props);*/
             
-            SlashPatternRing.Spawn(slashPrefab);
+            //SlashPatternRing.Spawn(slashPrefab);
+            //SlashPatternSpiral.Spawn(slashPrefab);
+            //StartCoroutine(SlashPatternSpiral.Coroutine(slashPrefab, delay));
+            StartCoroutine(SlashPatternRing.Attack(slashPrefab));
         }
     }
     
