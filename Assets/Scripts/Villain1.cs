@@ -31,10 +31,12 @@ public class Villain1 : MonoBehaviour
         while (true)
         {
             yield return new WaitForSeconds(spawnCooldown);
-            SlashProps props = new SlashProps();
+            /*SlashProps props = new SlashProps();
             props.Direction = _player.transform.position;
             props.Position =  Vector3.zero;
-            SlashProjectile.Spawn(slashPrefab, props);
+            SlashProjectile.Spawn(slashPrefab, props);*/
+            
+            SlashPatternRing.Spawn(slashPrefab);
         }
     }
     
