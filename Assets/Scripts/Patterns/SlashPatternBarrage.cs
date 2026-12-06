@@ -3,9 +3,11 @@ using UnityEngine;
 
 public static class SlashPatternBarrage
 {
+    // Variables
     private static float SCALE = 3f;
     private static float SPEED = 5f;
 
+    // Private Methods
     private static void SpawnSingle(SlashProjectile slashPrefab, GameObject player)
     {
         SlashProps props = new SlashProps();
@@ -17,6 +19,7 @@ public static class SlashPatternBarrage
         SlashProjectile.Spawn(slashPrefab, props);
     }
     
+    // Public Methods
     public static IEnumerator Multi(SlashProjectile slashPrefab, int count, float delay)
     {
         GameObject player = GameObject.FindWithTag("Player");
