@@ -1,9 +1,11 @@
 using System;
 using UnityEngine;
 
-public class SlashProjectile : MonoBehaviour
+public class Slash : MonoBehaviour
 {
     // Variables
+    [SerializeField] private GameObject warningZonePrefab;
+    
     private Rigidbody2D _rb;
     private SlashProps _props;
     
@@ -18,6 +20,11 @@ public class SlashProjectile : MonoBehaviour
     void Update()
     {
         
+    }
+    
+    public void OnBecameInvisible()
+    {
+        Destroy(gameObject);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -41,9 +48,10 @@ public class SlashProjectile : MonoBehaviour
     // Enumerators
     
     // Public Methods
-    public static void Spawn(SlashProjectile prefab, SlashProps props)
+    public static void Spawn(Slash prefab, SlashProps props)
     {
-        SlashProjectile slash = Instantiate(prefab);
+        Instantiate(warningZonePrefab);
+        Slash slash = Instantiate(prefab);
         slash._props = props;
     }
 }

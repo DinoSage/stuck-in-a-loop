@@ -167,7 +167,6 @@ GameObject:
   - component: {fileID: 4336371423189624577}
   - component: {fileID: 5043548870204787001}
   - component: {fileID: 3823084994479336661}
-  - component: {fileID: 3157808630158598607}
   - component: {fileID: 6062049657511706638}
   - component: {fileID: 8859437278759084348}
   m_Layer: 8
@@ -280,18 +279,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &3157808630158598607
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8742952110242866243}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 84dccfeda96ea1944be9987cf0ee6824, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DestroyOnOutOfBounds
 --- !u!114 &6062049657511706638
 MonoBehaviour:
   m_ObjectHideFlags: 0
