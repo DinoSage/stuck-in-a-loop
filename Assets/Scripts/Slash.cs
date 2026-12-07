@@ -11,6 +11,7 @@ public class Slash : MonoBehaviour
     private SpriteRenderer _sr;
     private SlashProps _props;
     private float _spawnTime;
+    private GameObject warningInstance;
     
     // Unity Methods
     private void Start()
@@ -20,8 +21,8 @@ public class Slash : MonoBehaviour
         _spawnTime = Time.time;
         _sr.enabled = false;
         
-        GameObject warningZone = Instantiate(warningZonePrefab);
-        warningZone.GetComponent<SlashWarningZone>().ConfigureZoneValues(_props.Angle, _props.Direction);
+        warningInstance = Instantiate(warningZonePrefab);
+        warningInstance.GetComponent<SlashWarningZone>().ConfigureZoneValues(_props.Angle, _props.Direction);
         Debug.Log("Slash Warning Instante with angle: " + _props.Angle + " and dir: " +  _props.Direction);
     }
 
@@ -30,13 +31,14 @@ public class Slash : MonoBehaviour
         if (!_sr.enabled && Time.time - _spawnTime > tempDelay)
         {
             ConfigureSlash();
+            Destroy(warningInstance);
             _sr.enabled = true;
         }
     }
     
     public void OnBecameInvisible()
     {
-       // if (_sr.enabled) Destroy(gameObject);
+        if (_sr.enabled) Destroy(gameObject);
     }
 
     private void OnTriggerEnter2D(Collider2D other)

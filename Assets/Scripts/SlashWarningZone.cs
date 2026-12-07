@@ -11,7 +11,6 @@ public class SlashWarningZone : MonoBehaviour
     // Unity Methods
     void Start()
     {
-        Debug.Log("Warning Zone Instantiated!");
         ConstructZone();
     }
     
@@ -23,7 +22,7 @@ public class SlashWarningZone : MonoBehaviour
         Vector2 leftPoint = Vector3.RotateTowards(_direction, leftPerp, _angleDeg * Mathf.Deg2Rad, 0f);
         Vector2 rightPoint = Vector3.RotateTowards(_direction, rightPerp, _angleDeg * Mathf.Deg2Rad, 0f);
         
-        // Fix point distance to be off screen
+        // Fix point distance to be off-screen
         leftPoint = leftPoint.normalized *  MAGNITUDE_MULTIPLIER;
         rightPoint = rightPoint.normalized * MAGNITUDE_MULTIPLIER;
 
@@ -55,6 +54,8 @@ public class SlashWarningZone : MonoBehaviour
     }
 
     // Public Methods
+    
+    // Should be called write after Instantiate
     public void ConfigureZoneValues(float angle, Vector3 dir)
     {
         this._angleDeg = angle;
