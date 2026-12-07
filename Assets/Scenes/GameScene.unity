@@ -553,8 +553,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Villain1
   slashPrefab: {fileID: 6062049657511706638, guid: 3f8bb13fa9adae64884bfca55ca851ba, type: 3}
-  spawnCooldown: 3
-  delay: 0.2
+  spawnCooldown: 5
+  delay: 0.1
 --- !u!1001 &2685658796152419117
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -18,16 +18,12 @@ public static class SlashPatternFakeout
         props1.Direction = Vector3.RotateTowards(playerPos, rightPerp, OFFSET_DEG * Mathf.Deg2Rad, 0f);
         props1.Position =  props1.Direction.normalized;
         props1.Speed = SPEED;
-        props1.ScaleX = SCALE;
-        props1.ScaleY = SCALE;
         Slash.Spawn(slashPrefab, props1);
         
         SlashProps props2 = new SlashProps();
         props2.Direction = Vector3.RotateTowards(playerPos, leftPerp,  OFFSET_DEG * Mathf.Deg2Rad, 0f);
         props2.Position =  props2.Direction.normalized;
         props2.Speed = SPEED;
-        props2.ScaleX = SCALE;
-        props2.ScaleY = SCALE;
         Slash.Spawn(slashPrefab, props2);
         
         yield return null;

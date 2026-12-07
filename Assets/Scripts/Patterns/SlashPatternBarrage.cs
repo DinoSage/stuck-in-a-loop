@@ -4,8 +4,10 @@ using UnityEngine;
 public static class SlashPatternBarrage
 {
     // Variables
-    private static float SCALE = 1f; // temp, was 3f
-    private static float SPEED = 5f;
+    private static float ANGLE = 30f;
+    private static float SPEED = 20f;
+    private static float DELAY = 0.5f;
+    private static float MULTI_DELAY = 0.6f;
 
     // Private Methods
     private static void SpawnSingle(Slash slashPrefab, GameObject player)
@@ -14,19 +16,19 @@ public static class SlashPatternBarrage
         props.Direction = player.transform.position;
         props.Position =  props.Direction.normalized;
         props.Speed = SPEED;
-        props.ScaleX = SCALE;
-        props.ScaleY = SCALE;
+        props.Angle = ANGLE;
+        props.Delay = DELAY;
         Slash.Spawn(slashPrefab, props);
     }
     
     // Public Methods
-    public static IEnumerator Multi(Slash slashPrefab, int count, float delay)
+    public static IEnumerator Multi(Slash slashPrefab, int count)
     {
         GameObject player = GameObject.FindWithTag("Player");
         for (int i = 0; i < count; i++)
         {
             SpawnSingle(slashPrefab, player);
-            yield return new WaitForSeconds(delay);
+            yield return new WaitForSeconds(MULTI_DELAY);
         }
     }
 

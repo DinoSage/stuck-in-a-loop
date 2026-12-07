@@ -19,8 +19,8 @@ public class SlashWarningZone : MonoBehaviour
     {
         Vector2 leftPerp = new Vector2(-_direction.y, _direction.x);
         Vector2 rightPerp = new Vector2(_direction.y, -_direction.x);
-        Vector2 leftPoint = Vector3.RotateTowards(_direction, leftPerp, _angleDeg * Mathf.Deg2Rad, 0f);
-        Vector2 rightPoint = Vector3.RotateTowards(_direction, rightPerp, _angleDeg * Mathf.Deg2Rad, 0f);
+        Vector2 leftPoint = Vector3.RotateTowards(_direction, leftPerp, _angleDeg * Mathf.Deg2Rad / 2f, 0f);
+        Vector2 rightPoint = Vector3.RotateTowards(_direction, rightPerp, _angleDeg * Mathf.Deg2Rad /2f, 0f);
         
         // Fix point distance to be off-screen
         leftPoint = leftPoint.normalized *  MAGNITUDE_MULTIPLIER;

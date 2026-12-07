@@ -5,13 +5,12 @@ public class Slash : MonoBehaviour
 {
     // Variables
     [SerializeField] private GameObject warningZonePrefab;
-    [SerializeField] private float tempDelay;
     
     private Rigidbody2D _rb;
     private SpriteRenderer _sr;
     private SlashProps _props;
     private float _spawnTime;
-    private GameObject warningInstance;
+    private GameObject _warningInstance;
     
     // Unity Methods
     private void Start()
@@ -21,24 +20,28 @@ public class Slash : MonoBehaviour
         _spawnTime = Time.time;
         _sr.enabled = false;
         
-        warningInstance = Instantiate(warningZonePrefab);
-        warningInstance.GetComponent<SlashWarningZone>().ConfigureZoneValues(_props.Angle, _props.Direction);
-        Debug.Log("Slash Warning Instante with angle: " + _props.Angle + " and dir: " +  _props.Direction);
+        _warningInstance = Instantiate(warningZonePrefab);
+        _warningInstance.GetComponent<SlashWarningZone>().ConfigureZoneValues(_props.Angle, _props.Direction);
     }
 
     void Update()
     {
-        if (!_sr.enabled && Time.time - _spawnTime > tempDelay)
+        if (!_sr.enabled && Time.time - _spawnTime > _props.Delay)
         {
-            ConfigureSlash();
-            Destroy(warningInstance);
+            ActivateSlash();
+            Destroy(_warningInstance);
             _sr.enabled = true;
         }
+        
+        UpdateSlashSize();
     }
     
     public void OnBecameInvisible()
     {
-        if (_sr.enabled) Destroy(gameObject);
+        if (_sr.enabled)
+        {
+            Destroy(gameObject);
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -51,12 +54,19 @@ public class Slash : MonoBehaviour
     }
 
     // Private Methods
-    private void ConfigureSlash()
+    private void ActivateSlash()
     {
         transform.position = _props.Position;
         transform.rotation = Quaternion.FromToRotation(Vector3.right, _props.Direction);
         _rb.linearVelocity = _props.Direction.normalized * _props.Speed;
-        transform.localScale = new  Vector3(_props.ScaleX, _props.ScaleY, 1f);
+        //transform.localScale = new  Vector3(_props.ScaleX, _props.ScaleY, 1f);
+    }
+
+    private void UpdateSlashSize()
+    {
+        float d = transform.position.magnitude;
+        float s = 2f * d * Mathf.Atan(_props.Angle * Mathf.Deg2Rad / 2f);
+        transform.localScale = new Vector3(s, s, 1f);
     }
     
     // Enumerators
