@@ -20,7 +20,6 @@ public static class SlashPatternRing
             float dx = Mathf.Cos(Mathf.Deg2Rad * i * ANGLE);
             float dy = Mathf.Sin(Mathf.Deg2Rad * i * ANGLE);
             slashProps.Direction = new Vector2(dx, dy);
-            slashProps.Position = new Vector2(dx, dy);
             slashProps.Speed = SPEED;
             slashProps.Angle = ANGLE;
             slashProps.Delay = DELAY;

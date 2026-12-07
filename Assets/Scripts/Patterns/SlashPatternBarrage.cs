@@ -4,7 +4,7 @@ using UnityEngine;
 public static class SlashPatternBarrage
 {
     // Variables
-    private static float ANGLE = 30f;
+    private static int ANGLE = 30;
     private static float SPEED = 20f;
     private static float DELAY = 0.5f;
     private static float MULTI_DELAY = 0.6f;
@@ -14,7 +14,6 @@ public static class SlashPatternBarrage
     {
         SlashProps props = new SlashProps();
         props.Direction = player.transform.position;
-        props.Position =  props.Direction.normalized;
         props.Speed = SPEED;
         props.Angle = ANGLE;
         props.Delay = DELAY;
