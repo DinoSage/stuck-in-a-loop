@@ -8,7 +8,7 @@ public static class SlashPatternRing
     private const int ANGLE_DEG = 18;
     
     // Private Methods
-    private static void SpawnSingle(SlashProjectile slashPrefab)
+    private static void SpawnSingle(Slash slashPrefab)
     {
         int ringCount = 360 / ANGLE_DEG;
         int rIdx = Random.Range(0, ringCount);
@@ -21,12 +21,12 @@ public static class SlashPatternRing
             slashProps.Position = new Vector2(dx, dy);
             slashProps.Speed = SPEED;
             
-            if (rIdx != i && (rIdx + 1 % ringCount) != i) SlashProjectile.Spawn(slashPrefab, slashProps);
+            if (rIdx != i && (rIdx + 1 % ringCount) != i) Slash.Spawn(slashPrefab, slashProps);
         }
     }
         
     // Public Methods
-    public static IEnumerator Multi(SlashProjectile slashPrefab, int count, float delay)
+    public static IEnumerator Multi(Slash slashPrefab, int count, float delay)
     {
         for (int i = 0; i < count; i += 1)
         {
@@ -35,7 +35,7 @@ public static class SlashPatternRing
         }
     }
     
-    public static IEnumerator Single(SlashProjectile slashPrefab)
+    public static IEnumerator Single(Slash slashPrefab)
     { 
         SpawnSingle(slashPrefab);
         yield return null;

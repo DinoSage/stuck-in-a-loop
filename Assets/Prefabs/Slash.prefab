@@ -291,6 +291,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 266403275b5e93e48911edfa6b2b4ac3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlashProjectile
+  warningZonePrefab: {fileID: 1866483613416188766, guid: 1e58501d6687895458997d28b0dff7aa, type: 3}
+  tempDelay: 1
 --- !u!66 &8859437278759084348
 CompositeCollider2D:
   m_ObjectHideFlags: 0

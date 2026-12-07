@@ -5,26 +5,38 @@ public class Slash : MonoBehaviour
 {
     // Variables
     [SerializeField] private GameObject warningZonePrefab;
+    [SerializeField] private float tempDelay;
     
     private Rigidbody2D _rb;
+    private SpriteRenderer _sr;
     private SlashProps _props;
+    private float _spawnTime;
     
     // Unity Methods
     private void Start()
     {
         _rb = GetComponent<Rigidbody2D>();
+        _sr = GetComponent<SpriteRenderer>();
+        _spawnTime = Time.time;
+        _sr.enabled = false;
         
-        ConfigureSlash();
+        GameObject warningZone = Instantiate(warningZonePrefab);
+        warningZone.GetComponent<SlashWarningZone>().ConfigureZoneValues(_props.Angle, _props.Direction);
+        Debug.Log("Slash Warning Instante with angle: " + _props.Angle + " and dir: " +  _props.Direction);
     }
 
     void Update()
     {
-        
+        if (!_sr.enabled && Time.time - _spawnTime > tempDelay)
+        {
+            ConfigureSlash();
+            _sr.enabled = true;
+        }
     }
     
     public void OnBecameInvisible()
     {
-        Destroy(gameObject);
+       // if (_sr.enabled) Destroy(gameObject);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -50,7 +62,6 @@ public class Slash : MonoBehaviour
     // Public Methods
     public static void Spawn(Slash prefab, SlashProps props)
     {
-        Instantiate(warningZonePrefab);
         Slash slash = Instantiate(prefab);
         slash._props = props;
     }

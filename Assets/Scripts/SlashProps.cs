@@ -7,4 +7,5 @@ public record SlashProps
     public float Speed { get; set; } = 1f;
     public float ScaleX { get; set; } = 1f;
     public float ScaleY { get; set; } = 1f;
+    public float Angle { get; set; } = 18f;
 }

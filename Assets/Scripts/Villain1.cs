@@ -4,7 +4,7 @@ using UnityEngine;
 public class Villain1 : MonoBehaviour
 {
     // Variables
-    [SerializeField] private SlashProjectile slashPrefab;
+    [SerializeField] private Slash slashPrefab;
     [SerializeField] private float spawnCooldown;
     [SerializeField] private float delay;
 
@@ -41,7 +41,7 @@ public class Villain1 : MonoBehaviour
             //SlashPatternSpiral.Spawn(slashPrefab);
             //StartCoroutine(SlashPatternSpiral.Coroutine(slashPrefab, delay));
             //StartCoroutine(SlashPatternRing.Attack(slashPrefab));
-            //StartCoroutine(SlashPatternGiant.Attack(slashPrefab));
+            //StartCoroutine(SlashPatternBarrage.Single(slashPrefab));
             //StartCoroutine(SlashPatternFakeout.Attack(slashPrefab));
             StartCoroutine(SlashPatternRing.Multi(slashPrefab, 4, 1f));
         }
