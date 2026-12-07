@@ -43,7 +43,7 @@ public class Villain1 : MonoBehaviour
             //StartCoroutine(SlashPatternRing.Attack(slashPrefab));
             //StartCoroutine(SlashPatternBarrage.Single(slashPrefab));
             //StartCoroutine(SlashPatternFakeout.Attack(slashPrefab));
-            StartCoroutine(SlashPatternBarrage.Multi(slashPrefab, 4));
+            StartCoroutine(SlashPatternStar.Multi(slashPrefab, 3));
         }
     }
     
