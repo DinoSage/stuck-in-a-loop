@@ -7,6 +7,9 @@ public class Villain1 : MonoBehaviour
     [SerializeField] private Slash slashPrefab;
     [SerializeField] private float spawnCooldown;
     [SerializeField] private float delay;
+    [SerializeField] private ParticleSystem vfx;
+    [SerializeField] private GameObject laserPrefab;
+    [SerializeField] private float tempSpeed;
 
     private GameObject _player;
     
@@ -43,7 +46,15 @@ public class Villain1 : MonoBehaviour
             //StartCoroutine(SlashPatternRing.Attack(slashPrefab));
             //StartCoroutine(SlashPatternBarrage.Single(slashPrefab));
             //StartCoroutine(SlashPatternFakeout.Attack(slashPrefab));
-            StartCoroutine(SlashPatternStar.Multi(slashPrefab, 3));
+            //StartCoroutine(SlashPatternStar.Multi(slashPrefab, 3));
+            
+            /*var emitParams = new ParticleSystem.EmitParams();
+            emitParams.velocity = Vector3.up;
+            emitParams.position = Vector3.zero;
+            vfx.Emit(emitParams, 1);*/
+            
+            GameObject laser = Instantiate(laserPrefab, transform.position, Quaternion.identity);
+            laser.GetComponent<Rigidbody2D>().linearVelocity = Vector3.up * tempSpeed;
         }
     }
     
