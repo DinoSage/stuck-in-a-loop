@@ -55,6 +55,7 @@ public class Villain1 : MonoBehaviour
             
             GameObject laser = Instantiate(laserPrefab, transform.position, Quaternion.identity);
             laser.GetComponent<Rigidbody2D>().linearVelocity = Vector3.up * tempSpeed;
+            Destroy(laser, spawnCooldown * 2);
         }
     }
     
