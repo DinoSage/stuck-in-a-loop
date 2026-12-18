@@ -602,7 +602,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Villain1
   slashPrefab: {fileID: 6062049657511706638, guid: 3f8bb13fa9adae64884bfca55ca851ba, type: 3}
-  spawnCooldown: 15
+  spawnCooldown: 5
   delay: 0.1
   vfx: {fileID: 0}
   laserPrefab: {fileID: 4051436934021652844, guid: a15c6fa3743767b468a2bd89f1663986, type: 3}
